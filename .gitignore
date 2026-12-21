@@ -1,0 +1,47 @@
+# Local state and database sidecars
+artifacts/
+data/
+logs/
+backups/
+private/
+*.sqlite*
+*.db
+*.db-*
+*.log
+*.bak
+*.building
+*.dump
+*.sql
+
+# Secrets and local settings
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+*.p12
+*.pfx
+*.session
+*.local.*
+secrets/
+credentials*.json
+config.local/
+
+# Python, editor, and build output
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+.pytest_cache/
+.ruff_cache/
+.coverage
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+build/
+dist/
+*.zip
+*.mp4
+*.webm
+*.wav
