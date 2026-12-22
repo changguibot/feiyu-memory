@@ -1,0 +1,119 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>肥鱼 · QQ 记忆管理台 · 关系网络</title><link rel="stylesheet" href="/style.css"><link rel="stylesheet" href="/qq.css"></head>
+<body>
+<header class="topbar">
+  <div class="brand"><span class="brand-mark">✳</span><span>SYNAPSE<span class="brand-sub">肥鱼 · QQ 记忆管理台</span></span></div>
+  <nav><button id="live" aria-pressed="true">QQ 记忆</button><button id="sandbox" aria-pressed="false">沙盒验证</button></nav>
+  <button class="refresh" id="refresh">↻　刷新数据</button>
+</header>
+<main>
+<aside>
+  <div class="section-label">CONVERSATIONS<span id="count">0</span></div>
+  <h2>会话空间</h2>
+  <label class="sr-only" for="find">筛选会话</label>
+  <input type="search" placeholder="按群号或用户尾号筛选" id="find" autocomplete="off">
+  <div id="people"></div>
+  <p class="hint" id="privacy">个人记忆分开保存，群内共同经历只在原群联想。这里只显示号码尾号。</p>
+  <div id="portrait" hidden>
+    <div class="section-label">INTERACTION</div>
+    <h2>来往记录</h2>
+    <dl id="profile"></dl>
+    <button class="outline" id="pause">暂停此会话记忆</button>
+  </div>
+</aside>
+<section class="center">
+  <div class="introline">
+    <div class="section-label" id="mode">QQ · 本机记录</div>
+    <h1 id="heading">肥鱼的记忆网络</h1>
+    <div id="layers" role="group" aria-label="切换记忆视图" hidden>
+      <button id="recent" aria-pressed="false">最近互动</button>
+      <button id="lasting" aria-pressed="true">长期记忆</button>
+      <button id="social" aria-pressed="false">关系网络</button>
+      <button id="growth" aria-pressed="false">成长记忆</button>
+    </div>
+  </div>
+  <div class="scene-telemetry">
+    <span id="stats"></span><span id="scene-edges"></span>
+    <div id="social-legend" role="group" aria-label="点选节点类型" hidden></div>
+    <span id="scene-fps"></span>
+  </div>
+  <canvas id="network" aria-label="点击神经元看原话，拖动旋转，滚轮缩放"></canvas>
+  <div id="node-tooltip" class="node-tooltip" hidden></div>
+  <div class="welcome" id="empty">
+    <div class="empty-orbit"><span></span><span></span><b>✦</b></div>
+    <h2 id="welcome-title">正在打开记忆库</h2>
+    <p id="welcome-text"></p>
+    <button id="try" hidden>试一段模拟对话 ↗</button>
+  </div>
+  <div class="scene-tools"><button id="plus" title="放大">＋</button><button id="minus" title="缩小">−</button><button id="reset" title="还原视角">⌖</button></div>
+  <div class="legend" id="legend">拖动旋转　·　滚轮缩放　·　点击查看详情</div>
+  <div class="dock">
+    <div id="rest-tools" hidden>
+      <div><strong>☾　睡眠整理</strong><span id="last-rest"></span></div>
+      <button class="outline" id="thought-toggle"></button>
+      <button id="rest">立即整理</button>
+    </div>
+    <div id="activity-note" hidden>
+      <div class="line"><strong id="turn-time">对话详情</strong><button class="view-full" id="view-turn">展开对话 ↗</button></div>
+      <p id="turn-brief"></p>
+    </div>
+    <div id="memory-search">
+    <div class="line"><strong id="dock-title">✦　检索预览</strong><span id="hint">只在所选会话内检索</span></div>
+    <form id="form"><input id="query" aria-label="检索或模拟消息" placeholder="例：我养的宠物叫什么？" maxlength="600" autocomplete="off" required>
+    <button id="search" type="submit">检索</button><button id="simulate" type="submit" hidden>模拟发言</button></form>
+    </div>
+    <div id="status" role="status">本机查看，不向 QQ 发送消息。</div>
+  </div>
+</section>
+<aside class="inspect">
+  <section id="social-panel" hidden>
+    <div class="section-label"><span id="network-en">CONNECTIONS</span><span id="social-scope"></span></div>
+    <div class="line"><h2 id="network-title">关系网络</h2><button id="expand-social" class="view-full" hidden>展开 ↗</button></div>
+    <select id="social-nodes" aria-label="关系网络中的节点"></select>
+    <section id="social-detail" aria-live="polite"></section>
+    <section id="social-nearby">
+      <div class="line"><h3>直接关联</h3><span id="social-degree"></span></div>
+      <div id="social-links"></div>
+    </section>
+    <section id="social-recall" hidden>
+      <div class="line"><h3 id="social-hit-title">上次唤起</h3><span id="social-total"></span></div>
+      <div id="social-hits"></div>
+    </section>
+    <p class="hint" id="social-note"></p>
+    <button id="social-demo" class="outline" hidden>体验群聊沙盒 ↗</button>
+  </section>
+  <section id="activity-panel" hidden>
+    <div class="section-label">DIALOGUE<span id="when"></span></div>
+    <div class="line"><h2>对话内容</h2><button class="view-full" id="expand-turn">展开 ↗</button></div>
+    <div id="outcome"></div>
+    <div class="divider"></div>
+    <div class="section-label">ACTIVITY<span>近 24 小时</span></div>
+    <h2>最近互动</h2>
+    <p class="hint" id="activity-totals"></p>
+    <div id="interactions"></div>
+    <p class="hint">显示最近 16 次互动。连线表示先后顺序。图片需点击查看，聊天内容不会因此写入长期记忆。</p>
+  </section>
+  <section id="memory-panel">
+  <div class="section-label">MEMORY<span id="num"></span></div>
+  <div class="line"><h2>记忆原话</h2><button class="view-full" id="expand-memory" hidden>展开 ↗</button></div>
+  <select id="nodes" aria-label="全部记忆记录"></select>
+  <section id="detail"></section>
+  <div id="operate" hidden>
+    <div class="line"><button class="outline" id="pin">固定记忆</button><button id="forget" class="danger">删除这条</button></div>
+    <form id="connect"><input type="number" min="1" id="target" aria-label="另一节点编号" placeholder="另一节点编号" required><button>关联</button></form>
+    <div id="links"></div>
+  </div>
+  <div class="divider"></div>
+  <div class="section-label">RECALL<span id="engine"></span></div>
+  <h2 id="trace-title">上次唤起</h2>
+  <div id="trace"></div>
+  </section>
+</aside>
+</main>
+<dialog id="reader" aria-labelledby="reader-title">
+  <div class="line"><h2 id="reader-title">对话详情</h2><button class="view-full" id="close-reader">关闭 ×</button></div>
+  <div id="reader-content"></div>
+</dialog>
+<script src="/network.js"></script><script src="/qq.js"></script>
+</body></html>

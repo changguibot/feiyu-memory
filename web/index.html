@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>SYNAPSE · 神经记忆实验室</title>
+  <link rel="stylesheet" href="/style.css">
+  <link rel="stylesheet" href="/platform.css">
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="/" aria-label="神经记忆实验室首页"><span class="brand-mark">✳</span><span>SYNAPSE<span class="brand-sub">神经记忆实验室</span></span></a>
+    <nav class="top-tabs" aria-label="工作区">
+      <button data-mode="query" class="current">神经网络</button><button data-mode="dream">梦境重组</button><button data-mode="time">十年推演</button>
+    </nav>
+    <div class="connection"><span class="status-dot"></span><span id="connection">正在连接记忆层</span><span class="version">LOCAL / 05</span></div>
+  </header>
+  <main class="workspace">
+    <aside class="left-panel">
+      <div class="section-label">NETWORK OVERVIEW <span>↗</span></div>
+      <h2>肥鱼的记忆网络</h2><p class="muted intro">每个神经元都对应一条记忆。</p>
+      <div class="dataset-control"><label for="dataset-select">探索范围</label><select id="dataset-select"><option value="all">全部记忆</option><option value="feiyu">肥鱼 · 全部经历</option><option value="fish">肥鱼 · 主线日记</option><option value="extra">肥鱼 · 扩展经历</option><option value="manual">我写入的记忆</option></select></div>
+      <div class="counts"><div><strong id="node-count">—</strong><span>记忆节点</span></div><div><strong id="edge-count">—</strong><span>记忆关联</span></div></div>
+      <div class="cue-counter"><span>当前可检索</span><strong id="cue-count">—</strong><small id="index-state">正在读取记忆…</small></div>
+      <div class="divider"></div>
+      <div class="section-label regions-heading">记忆区域 <span>01—05</span></div>
+      <div id="regions" class="regions" aria-label="筛选记忆类别"></div>
+      <div class="divider"></div>
+      <div class="section-label time-heading-label">时间与遗忘 <span class="tiny-glyph">◷</span></div>
+      <div class="time-heading"><span>模拟时间</span><strong>+<span id="day-value">0</span><small> 天</small></strong></div>
+      <label class="sr-only" for="time-range">向未来推进的天数</label><input id="time-range" type="range" min="0" max="3650" value="0" step="1">
+      <div class="range-labels"><span>基准日</span><span>5 年</span><span>10 年后</span></div>
+      <p id="simulation-base" class="search-count">时间基准 · 2026-10-29</p>
+      <div class="time-presets"><button data-day="0" class="chosen">现在</button><button data-day="365">1 年</button><button data-day="1825">5 年</button><button data-day="3650">10 年</button></div>
+      <div class="decay-info"><span class="little-orb"></span><div><strong><span id="dormant-count">—</span> 条记忆暂不参与检索</strong><p>固定记忆不衰减，回拨时间可以恢复查看。</p></div></div>
+      <label class="switch decay-toggle"><input id="detail-decay" type="checkbox" checked><span class="toggle-track"></span>细节线索随时间休眠</label>
+      <div class="dormant-cues" id="dormant-cues">— 条细节线索休眠</div>
+      <button class="add-button" id="open-add"><span>＋</span> 写入一段记忆</button>
+      <div class="left-foot"><span class="dot-small"></span> 本地数据库 · 含模拟经历</div>
+    </aside>
+    <section class="network-panel" aria-label="三维关联记忆网络">
+      <div class="network-heading"><div><div class="eyebrow">THE ARCHITECTURE OF MEMORY</div><h1>记忆的星海<span class="heading-dot">.</span></h1><p><span id="subtitle">从一点线索，重返一段经历。</span></p></div><span class="live-pill"><span></span> <b id="day-badge">第 0 天</b></span></div>
+      <div class="scene-telemetry"><span><i></i><b id="scene-nodes">—</b> 个记忆节点</span><span id="scene-edges">正在展开网络</span><select id="edge-density" aria-label="连线密度" title="设置背景连线数量。始终优先绘制选中和命中的关联。"><option value="3200">精简连线</option><option value="12000">密集连线</option><option value="all">全部连线</option><option value="0">只看选中</option></select><span id="scene-fps">— FPS</span></div>
+      <canvas id="network" role="img" aria-label="可旋转的记忆网络：拖动旋转，滚轮缩放，点击发光节点查看记忆。也可使用右侧下拉框选择节点。">记忆网络请通过右侧的节点选择器浏览。</canvas>
+      <div id="node-tooltip" class="node-tooltip" hidden></div>
+      <div id="wide-detail"></div>
+      <div class="scene-caption"><span class="crosshair">＋</span><span id="scene-caption">自由探索 · 拖动旋转 / 滚轮缩放</span></div>
+      <div class="scene-tools"><button id="zoom-in" aria-label="放大网络">＋</button><button id="zoom-out" aria-label="缩小网络">−</button><button id="reset-view" aria-label="还原视角">⌖</button><span></span><button id="expand" title="展开网络" aria-label="展开网络" aria-pressed="false">⛶</button><button id="pause" aria-label="暂停动画" aria-pressed="false">Ⅱ</button></div>
+      <div class="query-dock" id="query-dock">
+        <div class="query-top"><span><i class="query-spark">✦</i> 唤起记忆</span><div class="query-options"><label class="sr-only" for="engine-select">检索引擎</label><select id="engine-select"><option value="associative">多线索检索</option><option value="lexical" selected>关键词检索</option></select><label class="switch"><input id="graph-toggle" type="checkbox" checked><span class="toggle-track"></span>关联补全</label></div></div>
+        <form id="query-form"><label class="sr-only" for="query-input">输入问题检索记忆</label><input id="query-input" placeholder="抛出一个问题，看记忆如何被点亮…" maxlength="300" autocomplete="off"><button type="submit" id="query-submit" aria-label="检索并唤起记忆">↗</button></form>
+        <div class="query-examples"><button data-query="主人把蓝色车票给了谁？">那张蓝色车票</button><button data-query="在哪儿见过蓝鲸？">梦里的蓝鲸</button><button data-query="第一次在哪儿见到雪山？">第一次见雪山</button></div>
+        <div class="query-status" id="query-status" role="status">可输入自然语言或关键词，在当前范围内检索。</div>
+      </div>
+      <div id="dream-dock" class="query-dock" hidden>
+        <div class="query-top"><span><i class="query-spark">☾</i> 给肥鱼做一个梦</span>
+          <select id="dream-mode" aria-label="生成方式"><option value="model">本机 DeepSeek</option><option value="rule" selected>快速规则重组</option></select></div>
+        <div id="dream-text" aria-live="polite">从网络里取出三个意象，试着让它们出现在同一个梦里。</div>
+        <div class="actions"><button id="dream-anchor" class="secondary">以选中记忆入梦</button><button class="accent" id="dream-random">随机做梦 ✦</button></div>
+        <div class="query-status" id="dream-status">只读取当前可检索的记忆，生成的梦不会自动写回。</div>
+      </div>
+      <div id="time-dock" class="query-dock" hidden>
+        <div class="query-top"><span><i class="query-spark">◷</i> 十年后，肥鱼还记得吗？</span><b id="time-stat"></b></div>
+        <div class="time-line"><input id="fast-range" aria-label="十年时间轴" type="range" min="0" max="3650" step="1" value="0"><b id="time-now"></b></div>
+        <div class="actions"><button class="accent" id="time-play">开始推演</button><button class="secondary" data-day="0">回到起点</button><button class="secondary" data-day="3650">十年后</button></div>
+        <div class="experiment"><label class="switch"><input type="checkbox" id="confirm"><span class="toggle-track"></span>第 5 年重温蓝色车票</label><button id="show-ticket">定位车票 ↗</button></div>
+        <div id="time-status" class="query-status"></div>
+      </div>
+      <div class="network-footer"><span><i></i> 线索命中 <i class="violet"></i> 关联唤起</span><span><span id="map-info">拖动旋转 · 双击聚焦</span></span></div>
+    </section>
+    <aside class="right-panel">
+      <section id="survivors" hidden>
+        <div class="section-label">仍可检索的记忆 <span id="survivor-count"></span></div>
+        <div class="near-list" id="survivor-list"></div>
+        <div class="divider"></div>
+      </section>
+      <section id="trace" hidden><div class="section-label trace-label"><span id="trace-heading">ACTIVATION TRACE</span> <span id="hit-count">00</span></div>
+        <h2 class="trace-title" id="trace-title">被唤起的记忆</h2>
+        <div id="results" class="results"></div>
+        <button id="clear-trace">清除高亮 ×</button><div class="divider"></div>
+      </section>
+      <div class="section-label">NEURON INSPECTOR <span>◎</span></div>
+      <h2>记忆切片</h2>
+      <label class="sr-only" for="node-search">搜索记忆节点正文或编号</label><input id="node-search" type="search" placeholder="搜索记忆、人物或 #编号…" autocomplete="off"><div class="search-count" id="search-count">输入文字定位一段记忆</div>
+      <label class="sr-only" for="memory-select">选择记忆节点</label><select id="memory-select"><option>加载节点…</option></select>
+      <div id="detail" class="detail"><div class="empty-orbit"><span></span><span></span><b>✦</b></div><p class="empty-text">轻触一个神经元<br><span>查看光点背后的故事</span></p></div>
+      <div class="evidence-note">点击关联的编号，可沿着记忆之间的联系继续探索。</div>
+    </aside>
+  </main>
+  <dialog id="add-dialog"><form id="add-form"><div class="dialog-head"><span class="eyebrow">ENCODE A MEMORY</span><button id="close-add" type="button" aria-label="关闭新增记忆">×</button></div><h2>让一段记忆留下来</h2><p class="muted">由你确定类别和标签，直接写入这张记忆网络。</p><label for="memory-text">记忆内容</label><textarea id="memory-text" rows="4" maxlength="600" required placeholder="例如：我最近开始练习钢琴，每天晚上半小时。"></textarea><div class="form-row"><div><label for="memory-kind">记忆类别</label><select id="memory-kind"><option value="episode">经历记忆</option><option value="fact">事实知识</option><option value="preference">偏好态度</option><option value="working">工作记忆</option></select></div><div><label for="memory-tags">关联标签</label><input id="memory-tags" placeholder="音乐，练习" maxlength="100"></div></div><p class="muted"><span id="add-when"></span></p><label id="add-link-label"><input type="checkbox" id="add-link"> 关联到 <span id="add-target"></span></label><p id="add-error" role="alert"></p><button class="primary-button" id="save-memory" type="submit">写入记忆 ↗</button></form></dialog>
+  <div id="toast" class="toast" role="status" hidden></div>
+  <script src="/network.js"></script>
+  <script src="/app.js"></script>
+</body>
+</html>
